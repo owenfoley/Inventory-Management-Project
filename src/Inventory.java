@@ -85,6 +85,23 @@ public class Inventory {
         return 0;
     }
 
+    // ---------- admin ----------
+
+    // TODO: pick the real password before we submit (prof needs to be told what it is)
+    private static final String ADMIN_PASSWORD = "changeme";
+
+    public boolean checkAdminPassword(String attempt) {
+        return ADMIN_PASSWORD.equals(attempt);
+    }
+
+    // fixes typos in categories from the data file. admin only, so this
+    // should refuse if the password is wrong. returns false if it fails
+    // Big-O: TODO
+    public boolean changeCategory(String password, String id, String newCategory) {
+        // TODO
+        return false;
+    }
+
     // ---------- file i/o ----------
     // has to use the EXACT same format as the provided data file (UTF-8).
     // TODO: check the format against data/inventory.txt once we have it
