@@ -1,63 +1,87 @@
 import java.util.ArrayList;
 
 // holds all the products and does the actual work on them
+//
+// this is just the skeleton so everyone knows what methods exist and can
+// work on their part separately. fill in the TODOs + the Big-O for your methods.
 public class Inventory {
-    private ArrayList<Product> products;
+
+    // TODO: still need to decide as a group what to store products in.
+    // options so far: ArrayList (simple), HashMap by id (fast lookup),
+    // maybe a second map for category. whoever picks it, add the field here.
 
     public Inventory() {
-        products = new ArrayList<Product>();
+        // TODO: init the data structure(s)
     }
 
-    // returns false if the id is already taken
+    // ---------- add / remove ----------
+
+    // adds a product, returns false if the id is already taken
+    // Big-O: TODO
     public boolean addProduct(Product p) {
-        if (findById(p.getId()) != null) {
-            return false;
-        }
-        products.add(p);
-        return true;
+        // TODO
+        return false;
     }
 
-    public Product findById(String id) {
-        for (int i = 0; i < products.size(); i++) {
-            if (products.get(i).getId().equalsIgnoreCase(id)) {
-                return products.get(i);
-            }
-        }
+    // removes by id, returns false if it wasn't found
+    // Big-O: TODO
+    public boolean removeProduct(String id) {
+        // TODO
+        return false;
+    }
+
+    // ---------- search ----------
+
+    // returns null if there's no product with that id
+    // Big-O: TODO
+    public Product searchById(String id) {
+        // TODO
         return null;
     }
 
-    // returns false if nothing matched
-    public boolean removeProduct(String id) {
-        Product p = findById(id);
-        if (p == null) {
-            return false;
-        }
-        products.remove(p);
-        return true;
+    // name match should probably be partial + not case sensitive
+    // Big-O: TODO
+    public ArrayList<Product> searchByName(String name) {
+        // TODO
+        return new ArrayList<Product>();
     }
 
-    // prints anything whose name has the search text in it (not case sensitive)
-    public void searchByName(String text) {
-        boolean found = false;
-        for (int i = 0; i < products.size(); i++) {
-            Product p = products.get(i);
-            if (p.getName().toLowerCase().contains(text.toLowerCase())) {
-                System.out.println(p);
-                found = true;
-            }
-        }
-        if (!found) {
-            System.out.println("No matches.");
-        }
+    // Big-O: TODO
+    public ArrayList<Product> searchByCategory(String category) {
+        // TODO
+        return new ArrayList<Product>();
     }
 
-    public void printAll() {
-        if (products.size() == 0) {
-            System.out.println("Inventory is empty.");
-            return;
-        }
-        for (int i = 0; i < products.size(); i++) {
-            System.out.println(products.get(i));
-        }
+    // ---------- sell / restock ----------
+
+    // takes amount out of stock. return false if id doesn't exist,
+    // amount is <= 0, or there isn't enough in stock
+    // Big-O: TODO
+    public boolean sellProduct(String id, int amount) {
+        // TODO
+        return false;
+    }
+
+    // adds amount to stock. return false if id doesn't exist or amount <= 0
+    // Big-O: TODO
+    public boolean restockProduct(String id, int amount) {
+        // TODO
+        return false;
+    }
+
+    // ---------- viewing ----------
+
+    // everything with quantity > 0
+    // Big-O: TODO
+    public ArrayList<Product> getInStockProducts() {
+        // TODO
+        return new ArrayList<Product>();
+    }
+
+    // total number of products in the inventory
+    // Big-O: TODO
+    public int size() {
+        // TODO
+        return 0;
     }
 }
