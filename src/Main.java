@@ -13,6 +13,7 @@ public class Main {
             System.out.println("2. View all products");
             System.out.println("3. Remove product");
             System.out.println("4. Update stock");
+            System.out.println("5. Search by name");
             System.out.println("0. Quit");
             System.out.print("Choose an option: ");
             String choice = scan.nextLine();
@@ -59,6 +60,9 @@ public class Main {
                         System.out.println(p.getName() + " now has " + p.getQuantity());
                     }
                 }
+            } else if (choice.equals("5")) {
+                System.out.print("Search for: ");
+                inventory.searchByName(scan.nextLine());
             } else if (choice.equals("0")) {
                 running = false;
             } else {
