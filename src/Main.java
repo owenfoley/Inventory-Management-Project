@@ -6,7 +6,7 @@ public class Main {
 
     public static void main(String[] args) {
         Inventory inv = new Inventory();
-        String dataFile = "data/inventory.txt"; // TODO: real file name
+        String dataFile = "data/inventory.txt";
 
         System.out.println("1. Load " + dataFile);
         System.out.println("2. Start with empty inventory");
