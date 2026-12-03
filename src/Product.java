@@ -38,7 +38,6 @@ public class Product {
         this.name = name;
     }
 
-    // only admin should end up calling this (see Inventory.changeCategory)
     public void setCategory(String category) {
         this.category = category;
     }
