@@ -26,6 +26,16 @@ public class Inventory {
         return null;
     }
 
+    // returns false if nothing matched
+    public boolean removeProduct(String id) {
+        Product p = findById(id);
+        if (p == null) {
+            return false;
+        }
+        products.remove(p);
+        return true;
+    }
+
     public void printAll() {
         if (products.size() == 0) {
             System.out.println("Inventory is empty.");

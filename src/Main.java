@@ -11,6 +11,7 @@ public class Main {
             System.out.println("=== Inventory Menu ===");
             System.out.println("1. Add product");
             System.out.println("2. View all products");
+            System.out.println("3. Remove product");
             System.out.println("0. Quit");
             System.out.print("Choose an option: ");
             String choice = scan.nextLine();
@@ -32,6 +33,14 @@ public class Main {
                 }
             } else if (choice.equals("2")) {
                 inventory.printAll();
+            } else if (choice.equals("3")) {
+                System.out.print("ID of product to remove: ");
+                String id = scan.nextLine();
+                if (inventory.removeProduct(id)) {
+                    System.out.println("Removed.");
+                } else {
+                    System.out.println("Couldn't find that ID.");
+                }
             } else if (choice.equals("0")) {
                 running = false;
             } else {
