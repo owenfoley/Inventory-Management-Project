@@ -12,6 +12,7 @@ public class Main {
             System.out.println("1. Add product");
             System.out.println("2. View all products");
             System.out.println("3. Remove product");
+            System.out.println("4. Update stock");
             System.out.println("0. Quit");
             System.out.print("Choose an option: ");
             String choice = scan.nextLine();
@@ -40,6 +41,23 @@ public class Main {
                     System.out.println("Removed.");
                 } else {
                     System.out.println("Couldn't find that ID.");
+                }
+            } else if (choice.equals("4")) {
+                System.out.print("ID: ");
+                String id = scan.nextLine();
+                Product p = inventory.findById(id);
+                if (p == null) {
+                    System.out.println("Couldn't find that ID.");
+                } else {
+                    // positive number adds stock, negative takes it away
+                    System.out.print("Change in quantity (ex. 10 or -3): ");
+                    int change = Integer.parseInt(scan.nextLine());
+                    if (p.getQuantity() + change < 0) {
+                        System.out.println("Not enough in stock for that.");
+                    } else {
+                        p.setQuantity(p.getQuantity() + change);
+                        System.out.println(p.getName() + " now has " + p.getQuantity());
+                    }
                 }
             } else if (choice.equals("0")) {
                 running = false;
