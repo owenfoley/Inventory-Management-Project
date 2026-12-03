@@ -1,76 +1,211 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
+// driver for testing everything from the user's side.
+// all the real logic is in Inventory, this just reads input and prints results
 public class Main {
-    public static void main(String[] args) {
-        Scanner scan = new Scanner(System.in);
-        Inventory inventory = new Inventory();
-        boolean running = true;
+    static Scanner scan = new Scanner(System.in);
+    static Inventory inventory = new Inventory();
 
+    // how many products to show at once so we don't dump all 200
+    static final int PREVIEW_SIZE = 10;
+
+    public static void main(String[] args) {
+        boolean running = true;
         while (running) {
-            System.out.println();
-            System.out.println("=== Inventory Menu ===");
-            System.out.println("1. Add product");
-            System.out.println("2. View all products");
-            System.out.println("3. Remove product");
-            System.out.println("4. Update stock");
-            System.out.println("5. Search by name");
-            System.out.println("0. Quit");
-            System.out.print("Choose an option: ");
-            String choice = scan.nextLine();
+            printMenu();
+            String choice = scan.nextLine().trim();
 
             if (choice.equals("1")) {
-                System.out.print("ID: ");
-                String id = scan.nextLine();
-                System.out.print("Name: ");
-                String name = scan.nextLine();
-                System.out.print("Quantity: ");
-                int qty = Integer.parseInt(scan.nextLine());
-                System.out.print("Price: ");
-                double price = Double.parseDouble(scan.nextLine());
-
-                if (inventory.addProduct(new Product(id, name, qty, price))) {
-                    System.out.println("Added " + name);
-                } else {
-                    System.out.println("A product with that ID already exists.");
-                }
+                addProduct();
             } else if (choice.equals("2")) {
-                inventory.printAll();
+                removeProduct();
             } else if (choice.equals("3")) {
-                System.out.print("ID of product to remove: ");
-                String id = scan.nextLine();
-                if (inventory.removeProduct(id)) {
-                    System.out.println("Removed.");
-                } else {
-                    System.out.println("Couldn't find that ID.");
-                }
+                searchProducts();
             } else if (choice.equals("4")) {
-                System.out.print("ID: ");
-                String id = scan.nextLine();
-                Product p = inventory.findById(id);
-                if (p == null) {
-                    System.out.println("Couldn't find that ID.");
-                } else {
-                    // positive number adds stock, negative takes it away
-                    System.out.print("Change in quantity (ex. 10 or -3): ");
-                    int change = Integer.parseInt(scan.nextLine());
-                    if (p.getQuantity() + change < 0) {
-                        System.out.println("Not enough in stock for that.");
-                    } else {
-                        p.setQuantity(p.getQuantity() + change);
-                        System.out.println(p.getName() + " now has " + p.getQuantity());
-                    }
-                }
+                sellProduct();
             } else if (choice.equals("5")) {
-                System.out.print("Search for: ");
-                inventory.searchByName(scan.nextLine());
+                restockProduct();
+            } else if (choice.equals("6")) {
+                viewInStock();
+            } else if (choice.equals("7")) {
+                saveFile();
+            } else if (choice.equals("8")) {
+                loadFile();
+            } else if (choice.equals("9")) {
+                changeCategory();
             } else if (choice.equals("0")) {
                 running = false;
             } else {
-                System.out.println("Not a valid option.");
+                System.out.println("Not a valid option, try again.");
             }
         }
-
         System.out.println("Bye!");
-        scan.close();
+    }
+
+    static void printMenu() {
+        System.out.println();
+        System.out.println("===== Inventory Menu =====");
+        System.out.println("1. Add product");
+        System.out.println("2. Remove product");
+        System.out.println("3. Search products");
+        System.out.println("4. Sell product");
+        System.out.println("5. Restock product");
+        System.out.println("6. View products in stock");
+        System.out.println("7. Save to file");
+        System.out.println("8. Load from file");
+        System.out.println("9. Change category (admin)");
+        System.out.println("0. Quit");
+        System.out.print("Choose an option: ");
+    }
+
+    // ---------- menu actions ----------
+
+    static void addProduct() {
+        String id = readLine("Product ID: ");
+        String name = readLine("Name: ");
+        String category = readLine("Category: ");
+        double price = readDouble("Price: ");
+        int qty = readInt("Quantity: ");
+
+        if (inventory.addProduct(new Product(id, name, category, price, qty))) {
+            System.out.println("Added " + name + ".");
+        } else {
+            System.out.println("Couldn't add it (ID might already exist).");
+        }
+    }
+
+    static void removeProduct() {
+        String id = readLine("ID of product to remove: ");
+        if (inventory.removeProduct(id)) {
+            System.out.println("Removed " + id + ".");
+        } else {
+            System.out.println("No product with ID " + id + ".");
+        }
+    }
+
+    static void searchProducts() {
+        System.out.println("Search by: 1. ID  2. Name  3. Category");
+        String type = readLine("Choose: ");
+
+        if (type.equals("1")) {
+            Product p = inventory.searchById(readLine("ID: "));
+            if (p == null) {
+                System.out.println("No product with that ID.");
+            } else {
+                System.out.println(p);
+            }
+        } else if (type.equals("2")) {
+            printPreview(inventory.searchByName(readLine("Name: ")));
+        } else if (type.equals("3")) {
+            printPreview(inventory.searchByCategory(readLine("Category: ")));
+        } else {
+            System.out.println("Not a valid search option.");
+        }
+    }
+
+    static void sellProduct() {
+        String id = readLine("ID: ");
+        int amount = readInt("How many to sell: ");
+        if (inventory.sellProduct(id, amount)) {
+            System.out.println("Sold " + amount + ".");
+        } else {
+            System.out.println("Sale didn't go through (bad ID, bad amount, or not enough stock).");
+        }
+    }
+
+    static void restockProduct() {
+        String id = readLine("ID: ");
+        int amount = readInt("How many to add: ");
+        if (inventory.restockProduct(id, amount)) {
+            System.out.println("Restocked " + amount + ".");
+        } else {
+            System.out.println("Restock didn't go through (bad ID or bad amount).");
+        }
+    }
+
+    static void viewInStock() {
+        printPreview(inventory.getInStockProducts());
+        System.out.println("Total products in inventory: " + inventory.size());
+    }
+
+    static void saveFile() {
+        String file = readLine("File to save to: ");
+        if (inventory.saveToFile(file)) {
+            System.out.println("Saved to " + file + ".");
+        } else {
+            System.out.println("Couldn't save to " + file + ".");
+        }
+    }
+
+    static void loadFile() {
+        String file = readLine("File to load: ");
+        int count = inventory.loadFromFile(file);
+        if (count < 0) {
+            System.out.println("Couldn't read " + file + ".");
+        } else {
+            System.out.println("Loaded " + count + " products.");
+        }
+    }
+
+    static void changeCategory() {
+        String password = readLine("Admin password: ");
+        if (!inventory.checkAdminPassword(password)) {
+            System.out.println("Wrong password.");
+            return;
+        }
+        String id = readLine("Product ID: ");
+        String category = readLine("New category: ");
+        if (inventory.changeCategory(password, id, category)) {
+            System.out.println("Category updated.");
+        } else {
+            System.out.println("Couldn't update category (check the ID).");
+        }
+    }
+
+    // ---------- helpers ----------
+
+    // only prints the first few so the screen doesn't get flooded
+    static void printPreview(ArrayList<Product> list) {
+        if (list.size() == 0) {
+            System.out.println("Nothing found.");
+            return;
+        }
+        int shown = Math.min(PREVIEW_SIZE, list.size());
+        for (int i = 0; i < shown; i++) {
+            System.out.println("  " + list.get(i));
+        }
+        if (list.size() > shown) {
+            System.out.println("  ... and " + (list.size() - shown) + " more");
+        }
+        System.out.println(list.size() + " result(s).");
+    }
+
+    static String readLine(String prompt) {
+        System.out.print(prompt);
+        return scan.nextLine().trim();
+    }
+
+    // keeps asking until it gets a real whole number
+    static int readInt(String prompt) {
+        while (true) {
+            String input = readLine(prompt);
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a whole number.");
+            }
+        }
+    }
+
+    static double readDouble(String prompt) {
+        while (true) {
+            String input = readLine(prompt);
+            try {
+                return Double.parseDouble(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number.");
+            }
+        }
     }
 }
