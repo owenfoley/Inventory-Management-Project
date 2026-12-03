@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        Inventory inventory = new Inventory();
+        boolean running = true;
+
+        while (running) {
+            System.out.println();
+            System.out.println("=== Inventory Menu ===");
+            System.out.println("1. Add product");
+            System.out.println("2. View all products");
+            System.out.println("0. Quit");
+            System.out.print("Choose an option: ");
+            String choice = scan.nextLine();
+
+            if (choice.equals("1")) {
+                System.out.print("ID: ");
+                String id = scan.nextLine();
+                System.out.print("Name: ");
+                String name = scan.nextLine();
+                System.out.print("Quantity: ");
+                int qty = Integer.parseInt(scan.nextLine());
+                System.out.print("Price: ");
+                double price = Double.parseDouble(scan.nextLine());
+
+                if (inventory.addProduct(new Product(id, name, qty, price))) {
+                    System.out.println("Added " + name);
+                } else {
+                    System.out.println("A product with that ID already exists.");
+                }
+            } else if (choice.equals("2")) {
+                inventory.printAll();
+            } else if (choice.equals("0")) {
+                running = false;
+            } else {
+                System.out.println("Not a valid option.");
+            }
+        }
+
+        System.out.println("Bye!");
+        scan.close();
+    }
+}
