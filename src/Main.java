@@ -10,7 +10,12 @@ public class Main {
     // how many products to show at once so we don't dump all 200
     static final int PREVIEW_SIZE = 10;
 
+    // TODO: swap in the real name once the provided data file is added
+    static final String DATA_FILE = "data/inventory.txt";
+
     public static void main(String[] args) {
+        startup();
+
         boolean running = true;
         while (running) {
             printMenu();
@@ -41,6 +46,26 @@ public class Main {
             }
         }
         System.out.println("Bye!");
+    }
+
+    // spec says we load the data file first, but also has to be testable
+    // from an empty inventory, so let the user pick
+    static void startup() {
+        System.out.println("Welcome to the Inventory Management System");
+        System.out.println("1. Load " + DATA_FILE);
+        System.out.println("2. Start with an empty inventory");
+        String choice = readLine("Choose: ");
+
+        if (choice.equals("2")) {
+            System.out.println("Starting empty.");
+            return;
+        }
+        int count = inventory.loadFromFile(DATA_FILE);
+        if (count < 0) {
+            System.out.println("Couldn't load " + DATA_FILE + ", starting empty.");
+        } else {
+            System.out.println("Loaded " + count + " products.");
+        }
     }
 
     static void printMenu() {
