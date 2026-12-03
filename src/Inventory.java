@@ -2,93 +2,97 @@ import java.util.ArrayList;
 
 public class Inventory {
 
-    // TODO: pick a data structure to hold the products
+    // what data structure should we use for the products?
+    // arraylist is simplest but searching by id would be slow
+    // hashmap with id as key is faster but name and category search still go through everything
+    // need to decide this together
 
-    private String adminPassword = "changeme"; // TODO: pick real password
+    private String adminPassword = "admin76";
 
     public Inventory() {
-        // TODO
+        // todo
     }
 
-    // returns false if the id is already used
-    // Big-O: TODO
+    // false if id already exists
+    // big o: ?
     public boolean addProduct(Product p) {
-        // TODO
+        // todo
         return false;
     }
 
-    // returns false if the id isn't found
-    // Big-O: TODO
+    // false if id not found
+    // big o: ?
     public boolean removeProduct(String id) {
-        // TODO
+        // todo
         return false;
     }
 
-    // returns null if not found
-    // Big-O: TODO
+    // null if not found
+    // big o: ?
     public Product searchById(String id) {
-        // TODO
+        // todo
         return null;
     }
 
-    // Big-O: TODO
+    // big o: ?
     public ArrayList<Product> searchByName(String name) {
-        // TODO
+        // todo
         return new ArrayList<Product>();
     }
 
-    // Big-O: TODO
+    // big o: ?
     public ArrayList<Product> searchByCategory(String category) {
-        // TODO
+        // todo
         return new ArrayList<Product>();
     }
 
-    // returns false if bad id, bad amount, or not enough stock
-    // Big-O: TODO
+    // false if bad id, bad amount or not enough stock
+    // big o: ?
     public boolean sellProduct(String id, int amount) {
-        // TODO
+        // todo
         return false;
     }
 
-    // returns false if bad id or bad amount
-    // Big-O: TODO
+    // false if bad id or bad amount
+    // big o: ?
     public boolean restockProduct(String id, int amount) {
-        // TODO
+        // todo
         return false;
     }
 
-    // products with quantity > 0
-    // Big-O: TODO
+    // products with quantity more than 0
+    // big o: ?
     public ArrayList<Product> getInStockProducts() {
-        // TODO
+        // todo
         return new ArrayList<Product>();
     }
 
-    // Big-O: TODO
+    // big o: ?
     public int size() {
-        // TODO
+        // todo
         return 0;
     }
 
-    // admin only, returns false if wrong password or bad id
-    // Big-O: TODO
+    // admin only, for fixing the typos in the data file
+    // false if wrong password or bad id
+    // big o: ?
     public boolean changeCategory(String password, String id, String newCategory) {
-        // TODO
+        // todo
         return false;
     }
 
-    // must use same format as the given data file
-    // returns number loaded, or -1 if the file can't be read
-    // Big-O: TODO
+    // file format is id|name|category|price|quantity one product per line
+    // returns how many got loaded or -1 if file cant be read
+    // big o: ?
     public int loadFromFile(String fileName) {
-        // TODO
+        // todo
         return -1;
     }
 
-    // returns false if saving fails
-    // Big-O: TODO
+    // has to write the same format as the data file
+    // big o: ?
     public boolean saveToFile(String fileName) {
-        // TODO
+        // todo
         return false;
     }
 }

@@ -116,7 +116,7 @@ public class Main {
         System.out.println("Goodbye!");
     }
 
-    // only shows the first 10 so it doesn't print everything
+    // only show first 10 so it doesnt print all 200
     public static void printList(ArrayList<Product> list) {
         if (list.size() == 0) {
             System.out.println("No products found.");
@@ -135,7 +135,7 @@ public class Main {
         return scan.nextLine().trim();
     }
 
-    // keeps asking until the user types a whole number
+    // keep asking till they type a whole number
     public static int readInt(String prompt) {
         while (true) {
             try {
