@@ -84,4 +84,22 @@ public class Inventory {
         // TODO
         return 0;
     }
+
+    // ---------- file i/o ----------
+    // has to use the EXACT same format as the provided data file (UTF-8).
+    // TODO: check the format against data/inventory.txt once we have it
+
+    // returns how many products got loaded, or -1 if the file couldn't be read
+    // Big-O: TODO
+    public int loadFromFile(String fileName) {
+        // TODO
+        return -1;
+    }
+
+    // returns false if writing failed
+    // Big-O: TODO
+    public boolean saveToFile(String fileName) {
+        // TODO
+        return false;
+    }
 }
