@@ -179,11 +179,18 @@ public class Inventory {
 
     
 
-    // products with quantity more than 0
-    // big o: ?
+    //This returns a list of the products with a quantity more than 0.
+    //Big O: O(n), where n is the number of products, since each one is checked once.
     public ArrayList<Product> getInStockProducts() {
-        // todo
-        return new ArrayList<Product>();
+        ArrayList<Product> inStock = new ArrayList<Product>();
+        
+        for (Product p : products.values()) {
+            if (p.getQuantity() > 0) {
+                inStock.add(p);
+            }
+        }
+        
+        return inStock;
     }
 
     // count different products, not the sum of their stock quantities
