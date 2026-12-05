@@ -46,7 +46,7 @@ public class Main {
                 if (inv.addProduct(new Product(id, name, category, price, qty))) {
                     System.out.println("Product added.");
                 } else {
-                    System.out.println("Could not add product. ID may already exist.");
+                    System.out.println("Product was not added.");
                 }
             } else if (choice == 2) {
                 String id = readLine("ID: ");
