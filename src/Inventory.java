@@ -199,14 +199,39 @@ public class Inventory {
         return products.size();
     }
 
-    // admin only, for fixing the typos in the data file
-    // false if wrong password or bad id
-    // big o: ?
+    //This is for admin use only. This is for correcting the typos in the data file. 
+    //This will be false if the password or bad ID
+    //Big O: expected O(1) in product count; hashing an id takes O(k)
+    //Checking the new category takes O(c), and c represnts the character count.    
     public boolean changeCategory(String password, String id, String newCategory) {
-        // todo
-        return false;
+        if (!adminPassword.equals(password)) {
+            System.out.println("Incorrect Admin password.");
+            return false;    
+        }
+        
+        if (id == null) {
+            System.out.println("Cannot change a category without an ID.");
+            return false;   
+        }
+        
+        if (!validField(newCategory, "Category")) {
+            return false;
+        }
+       
+        Product p = products.get(id);
+
+        if (p == null) {
+            System.out.println("ID " + id + " was not found.");
+            return false;
+        }
+        
+        
+        p.setCategory(newCategory);
+        
+        return true;
     }
 
+    
     // file format is id|name|category|price|quantity one product per line
     // returns how many got loaded or -1 if file cant be read
     // big o: ?
