@@ -117,9 +117,9 @@ public class Inventory {
  //without changing the inventory.
 
 
-//This will be false if bad id, bad amount or not enough stock
-//Big O is to be expected to be O(1) in Product count and Hashing an ID takes O(k)
-//where k is the number of characters in the ID. 
+    //This will be false if bad id, bad amount or not enough stock
+    //Big O is to be expected to be O(1) in Product count and Hashing an ID takes O(k)
+    //where k is the number of characters in the ID. 
     public boolean sellProduct(String id, int amount) {
         if (id == null) {
             System.out.println("Cannot sell without an ID.");
@@ -150,12 +150,34 @@ public class Inventory {
     }
 
 
-    // false if bad id or bad amount
-    // big o: ?
+    //This will be false if the ID or the amount is bad. 
+    //Big O is expected to be O(1) in product count; hashing an ID takes O(k)
+    //where k is the number of characters in the ID.
     public boolean restockProduct(String id, int amount) {
-        // todo
-        return false;
+        
+        if (id == null) {
+            System.out.println("Cannot restock without an ID.");
+            return false;
+        }
+        
+        if (amount <= 0) {
+            System.out.println("Amount to restock must be greater than 0.");
+            return false;
+        }
+        
+        Product p = products.get(id);
+        
+        if (p == null) {
+            System.out.println("ID " + id + " was not found.");
+            return false;
+        }
+        
+        p.setQuantity(p.getQuantity() + amount);
+        
+        return true;
     }
+
+    
 
     // products with quantity more than 0
     // big o: ?
