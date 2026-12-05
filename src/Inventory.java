@@ -105,12 +105,50 @@ public class Inventory {
         return new ArrayList<Product>();
     }
 
-    // false if bad id, bad amount or not enough stock
-    // big o: ?
+
+ //Sell/Restock/Admin contribution: Andy Vo; Student ID:1181975
+ //Date: December 4, 2026
+ //This part of the program: sell lowers the stock of a product by the amount given, 
+ //and restock raises it. It will reject a bad ID or an amount that is 0 or less, and sell also rejects
+ // an amount larger than the stock. A product that sells out stays in the
+ //inventory with a quantity of 0. The stock list only has products with
+ //a quantity above 0, and changing a category needs the admin password and
+ //a valid ID. Wrong attempts print a specific reason and return false
+ //without changing the inventory.
+
+
+//This will be false if bad id, bad amount or not enough stock
+//Big O is to be expected to be O(1) in Product count and Hashing an ID takes O(k)
+//where k is the number of characters in the ID. 
     public boolean sellProduct(String id, int amount) {
-        // todo
-        return false;
+        if (id == null) {
+            System.out.println("Cannot sell without an ID.");
+            return false;
+        }
+        
+        if (amount <= 0) {
+            System.out.println("Amount to sell must be more than 0.");
+            return false;
+        }
+        
+        Product p = products.get(id);
+        
+        if (p == null) {
+            System.out.println("ID " + id + " was not found.");
+            return false;
+        }
+        
+        if (p.getQuantity() < amount) {
+            System.out.println("Not enough stock. Only " + p.getQuantity()
+                    + " left of " + p.getName() + ".");
+            return false;
+        }
+        
+        p.setQuantity(p.getQuantity() - amount);
+        
+        return true;
     }
+
 
     // false if bad id or bad amount
     // big o: ?
