@@ -1,30 +1,89 @@
+/*
+ * Add/remove contribution: Aahan Sharma, student ID 1050330
+ * Date: December 3, 2026
+ * Stores products by  unique, case sensitive IDs. when addding a product
+ * it checks its details and rejects duplicate IDs. Removing uses the ID,
+ * and size reports how many different products are stored, including
+ * products with no stock. Wrong additions print a specific reason
+ * and return false without changing the inventory.
+ */
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
 public class Inventory {
 
-    // what data structure should we use for the products?
-    // arraylist is simplest but searching by id would be slow
-    // hashmap with id as key is faster but name and category search still go through everything
-    // need to decide this together
+    // ids give us a quick lookup, and insertion order keeps the output predictable
+    // teammates can use products.get(id) and products.values()
+    private final LinkedHashMap<String, Product> products;
 
     private String adminPassword = "admin76";
 
     public Inventory() {
-        // todo
+        products = new LinkedHashMap<String, Product>();
     }
 
-    // false if id already exists
-    // big o: ?
+    // This returns false if details are invalid or the id already exists
+    // big o: expected O(1) in product count
+    // checking the text takes O(c), where c is its total character count
     public boolean addProduct(Product p) {
-        // todo
-        return false;
+        if (p == null) {
+            System.out.println("Cannot add a null product.");
+            return false;
+        }
+        if (!validField(p.getId(), "Product ID")) {
+            return false;
+        }
+        if (!p.getId().equals(p.getId().trim())) {
+            System.out.println("Remove spaces before or after the ID.");
+            return false;
+        }
+        if (!validField(p.getName(), "Product name")) {
+            return false;
+        }
+        if (!validField(p.getCategory(), "Category")) {
+            return false;
+        }
+        if (!Double.isFinite(p.getPrice()) || p.getPrice() < 0) {
+            System.out.println("Price must be a finite number, 0 or more.");
+            return false;
+        }
+        if (p.getQuantity() < 0) {
+            System.out.println("Quantity must be a whole number, 0 or more.");
+            return false;
+        }
+        if (products.containsKey(p.getId())) {
+            System.out.println("ID " + p.getId()
+                    + " already exists. Use a different ID.");
+            return false;
+        }
+        products.put(p.getId(), p);
+        return true;
     }
 
-    // false if id not found
-    // big o: ?
+    // This keepss text compatible with the one product per line file format
+    // big o: O(c), where c is the field's character count
+    private boolean validField(String value, String fieldName) {
+        if (value == null || value.trim().isEmpty()) {
+            System.out.println(fieldName + " cannot be blank.");
+            return false;
+        }
+        if (value.contains("|") || value.contains("\n")
+                || value.contains("\r")) {
+            System.out.println(fieldName
+                    + " cannot contain | or a line break.");
+            return false;
+        }
+        return true;
+    }
+
+    // false if id is null or not found; match the exact id used when added
+    // big o: expected O(1) in product count; hashing an id takes O(k)
+    // k is the number of characters in the id
     public boolean removeProduct(String id) {
-        // todo
-        return false;
+        if (id == null) {
+            return false;
+        }
+        return products.remove(id) != null;
     }
 
     // null if not found
@@ -67,10 +126,10 @@ public class Inventory {
         return new ArrayList<Product>();
     }
 
-    // big o: ?
+    // count different products, not the sum of their stock quantities
+    // big o: O(1)
     public int size() {
-        // todo
-        return 0;
+        return products.size();
     }
 
     // admin only, for fixing the typos in the data file
