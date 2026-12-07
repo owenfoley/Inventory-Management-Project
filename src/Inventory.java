@@ -89,11 +89,15 @@ public class Inventory {
     /**
      * Anirudh Muralidharan, Student ID: 1180296
      * Date: December 6, 2026
+     * The three methods search products below by three identifiers, ID, Name, and Category.
+     * If any of these identifiers are null, a message is printed before returning null so that 
+     * the user knows why the search functionality didn't work.
+     * If there is no match, I also return null with a clear message saying no match
      * 
      */
 
     // return null if id not found or id is null
-    // big o: O(1) time complexity because we are using a hashtable to retrieve a product by using it's ID
+    // time complexity: O(1) time complexity because we are using a hashtable to retrieve a product by using it's ID
     // where ID is the key and Product is value
     public Product searchById(String id) {
         if (id == null) {
@@ -101,13 +105,16 @@ public class Inventory {
             return null;
         }
         if (products.get(id) == null) {
+            System.out.println("No match based on search identifier");
             return null;
         }
         return products.get(id);
         
     }
     // return empty list if not found or name is null
-    // 
+    // time complexity: O(n) time complexity because we are searching through the entire hash table for a match
+    // where n is the size of elements in the hash table
+    // space complexity: O(s) space complexity where s is the size of the matched_results ArrayList
     //
     public ArrayList<Product> searchByName(String name) {
         
@@ -132,9 +139,10 @@ public class Inventory {
         return matched_results;
     }
 
-    // return empty list if not found or name is null
-    // 
-    //
+    // return empty list if not found or category is null
+    // time complexity: O(n) time complexity because we are searching through the entire hash table for a match
+    // where n is the size of elements in the hash table
+    // space complexity: O(s) space complexity where s is the size of the matched_results ArrayList
     public ArrayList<Product> searchByCategory(String category) {
        
         ArrayList<Product> matched_results = new ArrayList<Product>();
@@ -284,7 +292,11 @@ public class Inventory {
         return true;
     }
 
-    
+    /**
+     * Anirudh Muralidharan, Student ID: 1180296
+     * Date: December 6, 2026
+     * 
+     */
     // file format is id|name|category|price|quantity one product per line
     // returns how many got loaded or -1 if file cant be read
     // big o: ?
