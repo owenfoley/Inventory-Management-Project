@@ -86,23 +86,76 @@ public class Inventory {
         return products.remove(id) != null;
     }
 
-    // null if not found
-    // big o: ?
+    /**
+     * Anirudh Muralidharan, Student ID: 1180296
+     * Date: December 6, 2026
+     * 
+     */
+
+    // return null if id not found or id is null
+    // big o: O(1) time complexity because we are using a hashtable to retrieve a product by using it's ID
+    // where ID is the key and Product is value
     public Product searchById(String id) {
-        // todo
-        return null;
+        if (id == null) {
+            System.out.println("Couldn't fetch a product with an ID that is empty");
+            return null;
+        }
+        if (products.get(id) == null) {
+            return null;
+        }
+        return products.get(id);
+        
     }
-
-    // big o: ?
+    // return empty list if not found or name is null
+    // 
+    //
     public ArrayList<Product> searchByName(String name) {
-        // todo
-        return new ArrayList<Product>();
+        
+        ArrayList<Product> matched_results = new ArrayList<Product>();
+        
+        if (name == null) {
+            System.out.println("Can't search with a category that's empty...");
+            System.out.println("Returning an empty list of matched results due to this");
+            return matched_results;
+        }
+        
+        for (Product product : products.values()) {
+            if (product.getCategory().toLowerCase().equals(name.toLowerCase())) {
+                matched_results.add(product);
+            }
+            
+        }
+        
+        if (matched_results.size() == 0) {
+            System.out.println("No matched results");
+        }
+        return matched_results;
     }
 
-    // big o: ?
+    // return empty list if not found or name is null
+    // 
+    //
     public ArrayList<Product> searchByCategory(String category) {
-        // todo
-        return new ArrayList<Product>();
+       
+        ArrayList<Product> matched_results = new ArrayList<Product>();
+        
+        if (category == null) {
+            System.out.println("Can't search with a category that's empty...");
+            System.out.println("Returning an empty list of matched results due to this");
+            return matched_results;
+        }
+        
+        for (Product product : products.values()) {
+            if (product.getCategory().toLowerCase().equals(category.toLowerCase())) {
+                matched_results.add(product);
+            }
+            
+        }
+       
+        if (matched_results.size() == 0) {
+            System.out.println("No matched results");
+        }
+        return matched_results;
     }
 
 
