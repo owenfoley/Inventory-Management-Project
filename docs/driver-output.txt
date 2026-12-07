@@ -1,0 +1,32 @@
+Load provided file: 200 products
+Stock sample (first 3):
+ELEC-001 | Wireless Mouse | Electronics | $24.99 | qty: 33
+ELEC-002 | Mechanical Keyboard | Electronics | $79.99 | qty: 11
+ELEC-003 | USB-C Hub | Computer Accessories | $39.99 | qty: 75
+Total records: 200; in stock: 200
+ID ELEC-001: ELEC-001 | Wireless Mouse | Electronics | $24.99 | qty: 33
+Name 'wireless mouse': 7 matches
+Category 'electronics': 33 matches
+Missing ID: null
+Start empty: 0
+Add P1: true
+ID P1 already exists. Use a different ID.
+Duplicate P1: false
+Sell 2: true
+Not enough stock. Only 3 left of Notebook.
+Sell 99: false
+Restock 4: true
+Incorrect Admin password.
+Wrong password: false
+Correct category: true
+Category 'stationery': 1 match
+P1 | Notebook | Stationery | $2.50 | qty: 7
+Save: true
+Saved record: P1|Notebook|Stationery|2.5|7
+Remove P1: true
+Count after removal: 0
+Reload: 1
+Restored: P1 | Notebook | Stationery | $2.50 | qty: 7
+Sell remaining 7: true
+Stock results: 0; total records: 1
+Dry run complete.
