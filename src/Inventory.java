@@ -9,16 +9,6 @@
  */
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.Locale;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.InvalidPathException;
-import java.nio.file.StandardCopyOption;
 
 public class Inventory {
 
@@ -28,7 +18,6 @@ public class Inventory {
 
     private String adminPassword = "admin76";
 
-    // Empty inventory: O(1) time and space.
     public Inventory() {
         products = new LinkedHashMap<String, Product>();
     }
@@ -98,43 +87,22 @@ public class Inventory {
     }
 
     // null if not found
-    // Expected O(k + 1), where k is the ID length; O(1) extra space.
+    // big o: ?
     public Product searchById(String id) {
-        return products.get(id);
+        // todo
+        return null;
     }
 
-    // Case-insensitive partial name match; blank queries match nothing.
-    // O(q + n * (L * q + L)) time, O(q + L + r) extra space.
-    // q = query length, L = longest name, r = results, n = products.
+    // big o: ?
     public ArrayList<Product> searchByName(String name) {
-        ArrayList<Product> matches = new ArrayList<Product>();
-        if (name == null || name.trim().isEmpty()) {
-            return matches;
-        }
-        String query = name.trim().toLowerCase(Locale.ROOT);
-        for (Product p : products.values()) {
-            if (p.getName().toLowerCase(Locale.ROOT).contains(query)) {
-                matches.add(p);
-            }
-        }
-        return matches;
+        // todo
+        return new ArrayList<Product>();
     }
 
-    // Case-insensitive whole category match, ignoring surrounding spaces.
-    // O(q + n * L) time; O(q + L + r) extra space for text and results.
-    // q = query length, L = longest category, r = results, n = products.
+    // big o: ?
     public ArrayList<Product> searchByCategory(String category) {
-        ArrayList<Product> matches = new ArrayList<Product>();
-        if (category == null || category.trim().isEmpty()) {
-            return matches;
-        }
-        String query = category.trim();
-        for (Product p : products.values()) {
-            if (p.getCategory().trim().equalsIgnoreCase(query)) {
-                matches.add(p);
-            }
-        }
-        return matches;
+        // todo
+        return new ArrayList<Product>();
     }
 
 
@@ -204,10 +172,6 @@ public class Inventory {
             return false;
         }
         
-        if (amount > Integer.MAX_VALUE - p.getQuantity()) {
-            System.out.println("Restock would exceed the quantity limit.");
-            return false;
-        }
         p.setQuantity(p.getQuantity() + amount);
         
         return true;
@@ -270,85 +234,16 @@ public class Inventory {
     
     // file format is id|name|category|price|quantity one product per line
     // returns how many got loaded or -1 if file cant be read
-    // Replaces inventory only after every line passes validation.
-    // Expected O(B + n) time, O(B + n) extra space, B = file characters.
+    // big o: ?
     public int loadFromFile(String fileName) {
-        if (fileName == null || fileName.trim().isEmpty()) {
-            System.out.println("File name cannot be blank.");
-            return -1;
-        }
-        Inventory loaded = new Inventory();
-        int lineNumber = 0;
-        try (BufferedReader reader = Files.newBufferedReader(
-                Paths.get(fileName), StandardCharsets.UTF_8)) {
-            String line = reader.readLine();
-            while (line != null) {
-                lineNumber++;
-                if (lineNumber == 1 && line.startsWith("\uFEFF")) {
-                    line = line.substring(1);
-                }
-                String[] fields = line.split("\\|", -1);
-                if (fields.length != 5) {
-                    throw new IllegalArgumentException("expected 5 fields");
-                }
-                Product p = new Product(fields[0], fields[1], fields[2],
-                        Double.parseDouble(fields[3]),
-                        Integer.parseInt(fields[4]));
-                if (!loaded.addProduct(p)) {
-                    throw new IllegalArgumentException("invalid product");
-                }
-                line = reader.readLine();
-            }
-        } catch (IOException | IllegalArgumentException | SecurityException e) {
-            System.out.println("Could not load file at line " + lineNumber
-                    + ": " + e.getMessage());
-            return -1;
-        }
-        products.clear();
-        products.putAll(loaded.products);
-        return products.size();
+        // todo
+        return -1;
     }
 
     // has to write the same format as the data file
-    // Write a temporary file first so failed writes preserve the old file.
-    // Expected O(B + n) time; O(n + L) extra space, L = longest record.
+    // big o: ?
     public boolean saveToFile(String fileName) {
-        if (fileName == null || fileName.trim().isEmpty()) {
-            System.out.println("File name cannot be blank.");
-            return false;
-        }
-        Path temporary = null;
-        try {
-            Path target = Paths.get(fileName).toAbsolutePath();
-            temporary = Files.createTempFile(target.getParent(),
-                    "inventory-", ".tmp");
-            try (BufferedWriter writer = Files.newBufferedWriter(
-                    temporary, StandardCharsets.UTF_8)) {
-                Inventory checked = new Inventory();
-                for (Product p : products.values()) {
-                    // Setters are public; check again before writing.
-                    if (!checked.addProduct(p)) {
-                        throw new IOException("invalid product in inventory");
-                    }
-                    writer.write(p.getId() + "|" + p.getName() + "|"
-                            + p.getCategory() + "|" + p.getPrice() + "|"
-                            + p.getQuantity());
-                    writer.newLine();
-                }
-            }
-            Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
-            return true;
-        } catch (IOException | InvalidPathException | SecurityException e) {
-            System.out.println("Could not save file: " + e.getMessage());
-            return false;
-        } finally {
-            if (temporary != null) {
-                try {
-                    Files.deleteIfExists(temporary);
-                } catch (IOException | SecurityException e) {
-                    System.out.println("Could not remove temporary file.");
-                }
-            }
-        }
+        // todo
+        return false;
     }
 }

@@ -1,29 +1,16 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.util.NoSuchElementException;
 
 public class Main {
     static Scanner scan = new Scanner(System.in);
 
     public static void main(String[] args) {
-        try {
-            runMenu();
-        } catch (NoSuchElementException e) {
-            System.out.println("\nInput ended. Goodbye!");
-        }
-    }
-
-    private static void runMenu() {
         Inventory inv = new Inventory();
         String dataFile = "data/inventory.txt";
 
         System.out.println("1. Load " + dataFile);
         System.out.println("2. Start with empty inventory");
         int start = readInt("Choose: ");
-        while (start != 1 && start != 2) {
-            System.out.println("Please choose 1 or 2.");
-            start = readInt("Choose: ");
-        }
         if (start == 1) {
             int count = inv.loadFromFile(dataFile);
             if (count == -1) {
@@ -106,7 +93,6 @@ public class Main {
                     System.out.println("Could not save file.");
                 }
             } else if (choice == 10) {
-                System.out.println("A valid file replaces this inventory.");
                 String file = readLine("File name: ");
                 int count = inv.loadFromFile(file);
                 if (count == -1) {
@@ -151,33 +137,22 @@ public class Main {
 
     // keep asking till they type a whole number
     public static int readInt(String prompt) {
-        boolean valid = false;
-        int value = 0;
-        while (!valid) {
+        while (true) {
             try {
-                value = Integer.parseInt(readLine(prompt));
-                valid = true;
+                return Integer.parseInt(readLine(prompt));
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a whole number.");
             }
         }
-        return value;
     }
 
     public static double readDouble(String prompt) {
-        boolean valid = false;
-        double value = 0;
-        while (!valid) {
+        while (true) {
             try {
-                value = Double.parseDouble(readLine(prompt));
-                valid = Double.isFinite(value);
-                if (!valid) {
-                    System.out.println("Please enter a finite number.");
-                }
+                return Double.parseDouble(readLine(prompt));
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a number.");
             }
         }
-        return value;
     }
 }
