@@ -1,3 +1,10 @@
+//imports on top for file management
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
 /*
  * Add/remove contribution: Aahan Sharma, student ID 1050330
  * Date: December 3, 2026
@@ -121,13 +128,13 @@ public class Inventory {
         ArrayList<Product> matched_results = new ArrayList<Product>();
         
         if (name == null) {
-            System.out.println("Can't search with a category that's empty...");
+            System.out.println("Can't search with a name that's empty...");
             System.out.println("Returning an empty list of matched results due to this");
             return matched_results;
         }
         
         for (Product product : products.values()) {
-            if (product.getCategory().toLowerCase().equals(name.toLowerCase())) {
+            if (product.getName().toLowerCase().equals(name.toLowerCase())) {
                 matched_results.add(product);
             }
             
@@ -295,20 +302,72 @@ public class Inventory {
     /**
      * Anirudh Muralidharan, Student ID: 1180296
      * Date: December 6, 2026
-     * 
+     * The two methods below managing loading data from files and writing data to files 
      */
     // file format is id|name|category|price|quantity one product per line
     // returns how many got loaded or -1 if file cant be read
-    // big o: ?
+    // big o: O(n) where n is the size of line sin the file
+    // file format is id|name|category|price|quantity one product per line
     public int loadFromFile(String fileName) {
-        // todo
-        return -1;
+        File inventory_file = new File(fileName);
+        int product_count = 0;
+
+        try {
+            Scanner input = new Scanner(inventory_file);
+
+            while (input.hasNextLine()) {
+                String line = input.nextLine();
+                String[] elements = line.split("\\|");
+
+                try {
+                    if (elements.length != 5) {
+                        System.out.println("Invalid line, there must be 5 entries");
+                    } else {
+                        String id = elements[0];
+                        String name = elements[1];
+                        String category = elements[2];
+                        double price = Double.parseDouble(elements[3]);
+                        int quantity = Integer.parseInt(elements[4]);
+
+                        Product product_to_add = new Product(id, name, category, price, quantity);
+
+                        if (addProduct(product_to_add)) {
+                            product_count++;
+                        }
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid entry, price or quantity is not valid.");
+                }
+            }
+
+            input.close();
+            return product_count;
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Couldn't read file: " + e.getMessage());
+            return -1;
+        }
     }
 
     // has to write the same format as the data file
-    // big o: ?
+    // Big O: O(n) depending on how many n lines are being written
+    // writes products in the same format as the data file
     public boolean saveToFile(String fileName) {
-        // todo
-        return false;
+        try {
+            PrintWriter inventory_file = new PrintWriter(fileName);
+
+            for (Product product : products.values()) {
+                inventory_file.println(product.getId() + "|" + product.getName() + "|" + product.getCategory() + "|"
+                        + product.getPrice() + "|"
+                        + product.getQuantity());
+            }
+
+            inventory_file.close();
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Couldn't write file: " + e.getMessage());
+            return false;
+        }
     }
 }
