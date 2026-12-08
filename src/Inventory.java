@@ -239,7 +239,13 @@ public class Inventory {
             System.out.println("ID " + id + " was not found.");
             return false;
         }
-        
+
+        // an int cant go past about 2.1 billion, so adding too much would wrap around to negative
+        if (amount > Integer.MAX_VALUE - p.getQuantity()) {
+            System.out.println("Can't restock that much, the quantity would be too big.");
+            return false;
+        }
+
         p.setQuantity(p.getQuantity() + amount);
         
         return true;
