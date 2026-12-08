@@ -19,22 +19,18 @@ public class Main {
             dataFile = "data/inventory.txt";
         }
 
-        System.out.println("1. Load inventory file");
-        System.out.println("2. Start with empty inventory");
-        int start = readInt("Choose: ");
-
-        if (start == 1) {
-            // if its not there ask the user where it is
-            while (!new File(dataFile).exists()) {
-                System.out.println("Couldn't find inventory.txt.");
-                dataFile = readLine("Type the path to inventory.txt (or press Enter to start empty): ");
-                if (dataFile.equals("")) {
-                    break;
-                }
+        // if its not there ask the user where it is
+        while (!new File(dataFile).exists()) {
+            System.out.println("Couldn't find inventory.txt.");
+            dataFile = readLine("Type the path to inventory.txt (or press Enter to start empty): ");
+            if (dataFile.equals("")) {
+                break;
             }
         }
 
-        if (start == 1 && !dataFile.equals("")) {
+        // load it right away like the instructions say
+        if (!dataFile.equals("")) {
+            System.out.println("Loading " + dataFile + "...");
             int count = inv.loadFromFile(dataFile);
             if (count == -1) {
                 System.out.println("Could not load file. Starting empty.");
