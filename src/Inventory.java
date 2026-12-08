@@ -418,7 +418,7 @@ public class Inventory {
             System.out.println("Loading " + dataFile + "...");
             int count = inv.loadFromFile(dataFile);
             if (count == -1) {
-                System.out.println("Could not load file. Starting empty.");
+                System.out.println("Starting with an empty inventory.");
             } else {
                 System.out.println("Loaded " + count + " products.");
                 // test on a separate copy so the menu still starts with the original data
@@ -455,10 +455,9 @@ public class Inventory {
                 String category = readLine("Category: ");
                 double price = readDouble("Price: ");
                 int qty = readInt("Quantity: ");
+                // addProduct already says what's wrong if it fails
                 if (inv.addProduct(new Product(id, name, category, price, qty))) {
                     System.out.println("Product added.");
-                } else {
-                    System.out.println("Product was not added.");
                 }
             } else if (choice == 2) {
                 String id = readLine("ID: ");
@@ -469,30 +468,30 @@ public class Inventory {
                 }
             } else if (choice == 3) {
                 Product p = inv.searchById(readLine("ID: "));
-                if (p == null) {
-                    System.out.println("Product not found.");
-                } else {
+                if (p != null) {
                     System.out.println(p);
                 }
             } else if (choice == 4) {
-                printList(inv.searchByName(readLine("Name: ")));
+                ArrayList<Product> found = inv.searchByName(readLine("Name: "));
+                if (found.size() > 0) {
+                    printList(found);
+                }
             } else if (choice == 5) {
-                printList(inv.searchByCategory(readLine("Category: ")));
+                ArrayList<Product> found = inv.searchByCategory(readLine("Category: "));
+                if (found.size() > 0) {
+                    printList(found);
+                }
             } else if (choice == 6) {
                 String id = readLine("ID: ");
                 int amount = readInt("Amount to sell: ");
                 if (inv.sellProduct(id, amount)) {
                     System.out.println("Sold " + amount + ".");
-                } else {
-                    System.out.println("Could not sell. Check ID, amount, and stock.");
                 }
             } else if (choice == 7) {
                 String id = readLine("ID: ");
                 int amount = readInt("Amount to add: ");
                 if (inv.restockProduct(id, amount)) {
                     System.out.println("Restocked " + amount + ".");
-                } else {
-                    System.out.println("Could not restock. Check ID and amount.");
                 }
             } else if (choice == 8) {
                 printList(inv.getInStockProducts());
@@ -501,15 +500,11 @@ public class Inventory {
                 String file = readLine("File name: ");
                 if (inv.saveToFile(file)) {
                     System.out.println("Saved.");
-                } else {
-                    System.out.println("Could not save file.");
                 }
             } else if (choice == 10) {
                 String file = readLine("File name: ");
                 int count = inv.loadFromFile(file);
-                if (count == -1) {
-                    System.out.println("Could not load file.");
-                } else {
+                if (count != -1) {
                     System.out.println("Loaded " + count + " products.");
                 }
             } else if (choice == 11) {
@@ -518,8 +513,6 @@ public class Inventory {
                 String category = readLine("New category: ");
                 if (inv.changeCategory(password, id, category)) {
                     System.out.println("Category changed.");
-                } else {
-                    System.out.println("Could not change category. Check password and ID.");
                 }
             } else if (choice == 12) {
                 // new empty inventory so you can test everything from scratch
