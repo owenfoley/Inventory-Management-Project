@@ -596,13 +596,21 @@ public class Inventory {
             System.out.println("Removed. Total products: " + inv.size());
         }
 
-        heading("10. Save to inventory_saved.txt and load it back");
-        if (inv.saveToFile("inventory_saved.txt")) {
+        // pick a file name that isnt taken so we never overwrite someone's file
+        String testFile = "walkthrough_test.txt";
+        int n = 2;
+        while (new File(testFile).exists()) {
+            testFile = "walkthrough_test" + n + ".txt";
+            n++;
+        }
+
+        heading("10. Save to " + testFile + " and load it back");
+        if (inv.saveToFile(testFile)) {
             Inventory check = new Inventory();
-            int loaded = check.loadFromFile("inventory_saved.txt");
+            int loaded = check.loadFromFile(testFile);
             System.out.println("Saved " + inv.size() + " products and loaded " + loaded + " back.");
             // dont leave the test file lying around
-            new File("inventory_saved.txt").delete();
+            new File(testFile).delete();
         }
 
         System.out.println();

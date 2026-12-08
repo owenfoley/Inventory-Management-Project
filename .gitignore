@@ -4,4 +4,4 @@ out/
 .idea/
 *.iml
 .vscode/
-inventory_saved.txt
+walkthrough_test*.txt
