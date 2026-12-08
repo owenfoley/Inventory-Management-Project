@@ -1,6 +1,7 @@
 // to run: javac *.java then java Main
 // it looks for inventory.txt in the same folder (or a data folder).
 // if it cant find it, it asks you to type where the file is.
+// after loading it tests every method, then shows the menu. pick 12 to start empty.
 // admin password is admin76
 
 import java.io.File;

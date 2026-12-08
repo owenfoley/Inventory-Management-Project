@@ -16,7 +16,7 @@ javac -d out src/*.java
 java -cp out Main
 ```
 
-It looks for `inventory.txt` in the same folder or in `data/`. If it can't find it, it asks you to type the path. Pick 2 at the start to test with an empty inventory.
+It looks for `inventory.txt` in the same folder or in `data/`. If it can't find it, it asks you to type the path. After loading it runs through every method once, then opens the menu. Pick 12 in the menu to clear everything and test from an empty inventory.
 
 ## Status
 
