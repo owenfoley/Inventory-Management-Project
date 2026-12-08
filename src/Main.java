@@ -1,3 +1,9 @@
+// to run: javac *.java then java Main
+// it looks for inventory.txt in the same folder (or a data folder).
+// if it cant find it, it asks you to type where the file is.
+// admin password is admin76
+
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -6,18 +12,37 @@ public class Main {
 
     public static void main(String[] args) {
         Inventory inv = new Inventory();
-        String dataFile = "data/inventory.txt";
 
-        System.out.println("1. Load " + dataFile);
+        // look for the file in the same folder first, then the data folder
+        String dataFile = "inventory.txt";
+        if (!new File(dataFile).exists()) {
+            dataFile = "data/inventory.txt";
+        }
+
+        System.out.println("1. Load inventory file");
         System.out.println("2. Start with empty inventory");
         int start = readInt("Choose: ");
+
         if (start == 1) {
+            // if its not there ask the user where it is
+            while (!new File(dataFile).exists()) {
+                System.out.println("Couldn't find inventory.txt.");
+                dataFile = readLine("Type the path to inventory.txt (or press Enter to start empty): ");
+                if (dataFile.equals("")) {
+                    break;
+                }
+            }
+        }
+
+        if (start == 1 && !dataFile.equals("")) {
             int count = inv.loadFromFile(dataFile);
             if (count == -1) {
                 System.out.println("Could not load file. Starting empty.");
             } else {
                 System.out.println("Loaded " + count + " products.");
             }
+        } else {
+            System.out.println("Starting with an empty inventory.");
         }
 
         int choice = -1;

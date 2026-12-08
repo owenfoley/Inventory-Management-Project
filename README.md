@@ -16,7 +16,7 @@ javac -d out src/*.java
 java -cp out Main
 ```
 
-Run it from the project folder so it can find `data/inventory.txt`.
+It looks for `inventory.txt` in the same folder or in `data/`. If it can't find it, it asks you to type the path. Pick 2 at the start to test with an empty inventory.
 
 ## Status
 
