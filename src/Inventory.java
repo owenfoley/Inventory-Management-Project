@@ -306,8 +306,7 @@ public class Inventory {
      */
     // file format is id|name|category|price|quantity one product per line
     // returns how many got loaded or -1 if file cant be read
-    // big o: O(n) where n is the size of line sin the file
-    // file format is id|name|category|price|quantity one product per line
+    // big o: O(n) where n is the number of lines in the file
     public int loadFromFile(String fileName) {
         File inventory_file = new File(fileName);
         int product_count = 0;
@@ -358,9 +357,8 @@ public class Inventory {
         }
     }
 
-    // has to write the same format as the data file
-    // Big O: O(n) depending on how many n lines are being written
     // writes products in the same format as the data file
+    // Big O: O(n) depending on how many n lines are being written
     public boolean saveToFile(String fileName) {
         try {
             PrintWriter inventory_file = new PrintWriter(fileName, "UTF-8");
