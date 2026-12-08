@@ -19,17 +19,16 @@ It looks for `inventory.txt` in the same folder or in `data/`. If it can't find 
 
 ## Status
 
-`Inventory.java` is just a skeleton right now. Every method has a todo
-and a `big o: ?` comment. Fill those in for whatever part you're doing.
+All the methods are done and the driver is at the bottom of `Inventory.java`, so we only turn in `Product.java` and `Inventory.java`.
 
 Admin password: admin76
 
-- [ ] pick the data structure(s)
-- [ ] add / remove
-- [ ] search (id, name, category)
-- [ ] sell / restock
-- [ ] view in stock + size
-- [ ] load / save (same format as the provided file)
-- [ ] admin change category
-- [ ] Big-O comments for every method
+- [x] data structure (LinkedHashMap by id)
+- [x] add / remove
+- [x] search (id, name, category)
+- [x] sell / restock
+- [x] view in stock + size
+- [x] load / save (same format as the provided file)
+- [x] admin change category
+- [x] Big-O comments for every method
 - [ ] dry run of the driver for the report
