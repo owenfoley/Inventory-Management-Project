@@ -315,7 +315,7 @@ public class Inventory {
         int line_number = 0;
 
         try {
-            Scanner input = new Scanner(inventory_file);
+            Scanner input = new Scanner(inventory_file, "UTF-8");
 
             while (input.hasNextLine()) {
                 String line = input.nextLine();
@@ -363,7 +363,7 @@ public class Inventory {
     // writes products in the same format as the data file
     public boolean saveToFile(String fileName) {
         try {
-            PrintWriter inventory_file = new PrintWriter(fileName);
+            PrintWriter inventory_file = new PrintWriter(fileName, "UTF-8");
 
             for (Product product : products.values()) {
                 inventory_file.println(product.getId() + "|" + product.getName() + "|" + product.getCategory() + "|"
