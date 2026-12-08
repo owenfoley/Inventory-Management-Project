@@ -312,17 +312,19 @@ public class Inventory {
         File inventory_file = new File(fileName);
         int product_count = 0;
         int skipped = 0;
+        int line_number = 0;
 
         try {
             Scanner input = new Scanner(inventory_file);
 
             while (input.hasNextLine()) {
                 String line = input.nextLine();
+                line_number++;
                 String[] elements = line.split("\\|");
 
                 try {
                     if (elements.length != 5) {
-                        System.out.println("Invalid line, there must be 5 entries");
+                        System.out.println("Line " + line_number + " is invalid, there must be 5 entries");
                     } else {
                         String id = elements[0];
                         String name = elements[1];
@@ -340,7 +342,7 @@ public class Inventory {
                         }
                     }
                 } catch (NumberFormatException e) {
-                    System.out.println("Invalid entry, price or quantity is not valid.");
+                    System.out.println("Line " + line_number + ": price or quantity is not valid.");
                 }
             }
 
