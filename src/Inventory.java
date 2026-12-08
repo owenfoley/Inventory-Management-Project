@@ -421,7 +421,10 @@ public class Inventory {
                 System.out.println("Could not load file. Starting empty.");
             } else {
                 System.out.println("Loaded " + count + " products.");
-                runWalkthrough(inv);
+                // test on a separate copy so the menu still starts with the original data
+                Inventory testCopy = new Inventory();
+                testCopy.loadFromFile(dataFile);
+                runWalkthrough(testCopy);
                 readLine("Press Enter to go to the menu...");
             }
         } else {
@@ -588,10 +591,13 @@ public class Inventory {
             Inventory check = new Inventory();
             int loaded = check.loadFromFile("inventory_saved.txt");
             System.out.println("Saved " + inv.size() + " products and loaded " + loaded + " back.");
+            // dont leave the test file lying around
+            new File("inventory_saved.txt").delete();
         }
 
         System.out.println();
         System.out.println("===== Done testing =====");
+        System.out.println("(that was on a copy, the menu still has the original data)");
     }
 
     public static void heading(String text) {
