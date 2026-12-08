@@ -621,6 +621,12 @@ public class Inventory {
 
     public static String readLine(String prompt) {
         System.out.print(prompt);
+        // if there's no more input (like ctrl+d) just quit instead of crashing
+        if (!scan.hasNextLine()) {
+            System.out.println();
+            System.out.println("No more input, quitting.");
+            System.exit(0);
+        }
         return scan.nextLine().trim();
     }
 
