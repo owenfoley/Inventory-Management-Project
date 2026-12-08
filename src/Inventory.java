@@ -311,6 +311,7 @@ public class Inventory {
     public int loadFromFile(String fileName) {
         File inventory_file = new File(fileName);
         int product_count = 0;
+        int skipped = 0;
 
         try {
             Scanner input = new Scanner(inventory_file);
@@ -331,7 +332,10 @@ public class Inventory {
 
                         Product product_to_add = new Product(id, name, category, price, quantity);
 
-                        if (addProduct(product_to_add)) {
+                        // skip ones we already have so loading twice doesnt print 200 errors
+                        if (products.containsKey(id)) {
+                            skipped++;
+                        } else if (addProduct(product_to_add)) {
                             product_count++;
                         }
                     }
@@ -341,6 +345,9 @@ public class Inventory {
             }
 
             input.close();
+            if (skipped > 0) {
+                System.out.println("Skipped " + skipped + " products that were already in the inventory.");
+            }
             return product_count;
 
         } catch (FileNotFoundException e) {
