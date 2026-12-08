@@ -358,7 +358,7 @@ public class Inventory {
 
             for (Product product : products.values()) {
                 inventory_file.println(product.getId() + "|" + product.getName() + "|" + product.getCategory() + "|"
-                        + product.getPrice() + "|"
+                        + String.format("%.2f", product.getPrice()) + "|"
                         + product.getQuantity());
             }
 
