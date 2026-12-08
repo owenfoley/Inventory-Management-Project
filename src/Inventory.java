@@ -31,6 +31,8 @@ public class Inventory {
 
     private String adminPassword = "admin76";
 
+    // starts with an empty map
+    // big o: O(1)
     public Inventory() {
         products = new LinkedHashMap<String, Product>();
     }
@@ -359,7 +361,11 @@ public class Inventory {
 
             input.close();
             if (skipped > 0) {
-                System.out.println("Skipped " + skipped + " products that were already in the inventory.");
+                if (skipped == 1) {
+                    System.out.println("Skipped 1 product that was already in the inventory.");
+                } else {
+                    System.out.println("Skipped " + skipped + " products that were already in the inventory.");
+                }
             }
             return product_count;
 
