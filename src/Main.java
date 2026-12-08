@@ -36,6 +36,8 @@ public class Main {
                 System.out.println("Could not load file. Starting empty.");
             } else {
                 System.out.println("Loaded " + count + " products.");
+                runWalkthrough(inv);
+                readLine("Press Enter to go to the menu...");
             }
         } else {
             System.out.println("Starting with an empty inventory.");
@@ -135,6 +137,76 @@ public class Main {
             }
         }
         System.out.println("Goodbye!");
+    }
+
+    // goes through every Inventory method once with the real data
+    // so you can see everything working before using the menu
+    public static void runWalkthrough(Inventory inv) {
+        System.out.println();
+        System.out.println("===== Testing every method =====");
+
+        heading("1. Products in stock");
+        printList(inv.getInStockProducts());
+        System.out.println("Total products: " + inv.size());
+
+        heading("2. Search by ID: ELEC-001");
+        System.out.println(inv.searchById("ELEC-001"));
+        heading("Search by an ID that doesn't exist: ABC-999");
+        inv.searchById("ABC-999");
+
+        heading("3. Search by name: Wireless Mouse");
+        printList(inv.searchByName("Wireless Mouse"));
+
+        heading("4. Search by category: Audio");
+        printList(inv.searchByCategory("Audio"));
+
+        heading("5. Sell 3 of ELEC-001");
+        if (inv.sellProduct("ELEC-001", 3)) {
+            System.out.println("Sold 3. Now: " + inv.searchById("ELEC-001"));
+        }
+        heading("Try to sell 1000 of ELEC-001");
+        inv.sellProduct("ELEC-001", 1000);
+
+        heading("6. Restock 10 of ELEC-001");
+        if (inv.restockProduct("ELEC-001", 10)) {
+            System.out.println("Restocked 10. Now: " + inv.searchById("ELEC-001"));
+        }
+        heading("Try to restock -5 of ELEC-001");
+        inv.restockProduct("ELEC-001", -5);
+
+        heading("7. Fix the typo Kitcen -> Kitchen with the wrong password");
+        inv.changeCategory("wrongpass", "HOME-117", "Kitchen");
+        heading("Same thing with the admin password");
+        if (inv.changeCategory("admin76", "HOME-117", "Kitchen")) {
+            System.out.println("Changed. Now: " + inv.searchById("HOME-117"));
+        }
+
+        heading("8. Add a new product TEST-001");
+        if (inv.addProduct(new Product("TEST-001", "Desk Fan", "Home & Office", 19.99, 4))) {
+            System.out.println("Added. Total products: " + inv.size());
+        }
+        heading("Try to add TEST-001 again");
+        inv.addProduct(new Product("TEST-001", "Desk Fan", "Home & Office", 19.99, 4));
+
+        heading("9. Remove TEST-001");
+        if (inv.removeProduct("TEST-001")) {
+            System.out.println("Removed. Total products: " + inv.size());
+        }
+
+        heading("10. Save to inventory_saved.txt and load it back");
+        if (inv.saveToFile("inventory_saved.txt")) {
+            Inventory check = new Inventory();
+            int loaded = check.loadFromFile("inventory_saved.txt");
+            System.out.println("Saved " + inv.size() + " products and loaded " + loaded + " back.");
+        }
+
+        System.out.println();
+        System.out.println("===== Done testing =====");
+    }
+
+    public static void heading(String text) {
+        System.out.println();
+        System.out.println("-- " + text);
     }
 
     // only show first 10 so it doesnt print all 200
