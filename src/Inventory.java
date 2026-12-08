@@ -396,6 +396,10 @@ public class Inventory {
         }
     }
 
+
+
+
+    
     // ---- driver (menu + testing) ----
     // this used to be in Main.java but we can only turn in Product.java and Inventory.java
 
@@ -535,7 +539,7 @@ public class Inventory {
     // so you can see everything working before using the menu
     public static void runWalkthrough(Inventory inv) {
         System.out.println();
-        System.out.println("===== Testing every method =====");
+        System.out.println("===== Testing Every Method =====");
 
         heading("1. Products in stock");
         printList(inv.getInStockProducts());
@@ -595,15 +599,17 @@ public class Inventory {
         }
 
         System.out.println();
-        System.out.println("===== Done testing =====");
+        System.out.println("===== Done Testing =====");
         System.out.println("(that was on a copy, the menu still has the original data)");
     }
 
+    
     public static void heading(String text) {
         System.out.println();
         System.out.println("-- " + text);
     }
 
+    
     // only show first 10 so it doesnt print all 200
     public static void printList(ArrayList<Product> list) {
         if (list.size() == 0) {
@@ -618,6 +624,8 @@ public class Inventory {
         }
     }
 
+    
+
     public static String readLine(String prompt) {
         System.out.print(prompt);
         // if there's no more input (like ctrl+d) just quit instead of crashing
@@ -629,6 +637,8 @@ public class Inventory {
         return scan.nextLine().trim();
     }
 
+
+    
     // keep asking till they type a whole number
     public static int readInt(String prompt) {
         while (true) {
@@ -640,6 +650,8 @@ public class Inventory {
         }
     }
 
+
+    
     public static double readDouble(String prompt) {
         while (true) {
             try {
