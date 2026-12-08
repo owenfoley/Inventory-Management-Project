@@ -387,6 +387,13 @@ public class Inventory {
                         + product.getQuantity());
             }
 
+            // PrintWriter doesnt throw errors while writing, so ask it if anything went wrong
+            if (inventory_file.checkError()) {
+                System.out.println("Something went wrong while writing " + fileName + ".");
+                inventory_file.close();
+                return false;
+            }
+
             inventory_file.close();
             return true;
 
