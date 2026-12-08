@@ -57,6 +57,7 @@ public class Main {
             System.out.println("9. Save to file");
             System.out.println("10. Load from file");
             System.out.println("11. Change category (admin)");
+            System.out.println("12. Clear inventory (start empty)");
             System.out.println("0. Quit");
             choice = readInt("Choose: ");
 
@@ -132,6 +133,10 @@ public class Main {
                 } else {
                     System.out.println("Could not change category. Check password and ID.");
                 }
+            } else if (choice == 12) {
+                // new empty inventory so you can test everything from scratch
+                inv = new Inventory();
+                System.out.println("Inventory cleared. Total products: " + inv.size());
             } else if (choice != 0) {
                 System.out.println("Invalid option.");
             }
