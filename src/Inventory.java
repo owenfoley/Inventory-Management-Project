@@ -10,18 +10,18 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
 /*
  * Add/remove contribution: Aahan Sharma, student ID 1050330
  * Date: December 3, 2026
- * Stores products by  unique, case sensitive IDs. when addding a product
+ * Stores products by unique, case sensitive IDs. when adding a product
  * it checks its details and rejects duplicate IDs. Removing uses the ID,
  * and size reports how many different products are stored, including
  * products with no stock. Wrong additions print a specific reason
  * and return false without changing the inventory.
  */
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 
 public class Inventory {
 
@@ -75,7 +75,7 @@ public class Inventory {
         return true;
     }
 
-    // This keepss text compatible with the one product per line file format
+    // This keeps text compatible with the one product per line file format
     // big o: O(c), where c is the field's character count
     private boolean validField(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
@@ -119,12 +119,12 @@ public class Inventory {
             System.out.println("Couldn't fetch a product with an ID that is empty");
             return null;
         }
-        if (products.get(id) == null) {
+        Product found = products.get(id);
+        if (found == null) {
             System.out.println("No match based on search identifier");
             return null;
         }
-        return products.get(id);
-        
+        return found;
     }
     // return empty list if not found or name is null
     // time complexity: O(n) time complexity because we are searching through the entire hash table for a match
@@ -284,7 +284,7 @@ public class Inventory {
     //This is for admin use only. This is for correcting the typos in the data file. 
     //This will be false if the password or bad ID
     //Big O: expected O(1) in product count; hashing an id takes O(k)
-    //Checking the new category takes O(c), and c represnts the character count.    
+    //Checking the new category takes O(c), and c represents the character count.    
     public boolean changeCategory(String password, String id, String newCategory) {
         if (!adminPassword.equals(password)) {
             System.out.println("Incorrect Admin password.");
