@@ -351,11 +351,7 @@ public class Inventory {
 
             input.close();
             if (skipped > 0) {
-                if (skipped == 1) {
-                    System.out.println("Skipped 1 product that was already in the inventory.");
-                } else {
-                    System.out.println("Skipped " + skipped + " products that were already in the inventory.");
-                }
+                System.out.println("Skipped " + skipped + " products that were already in the inventory.");
             }
             return product_count;
 
