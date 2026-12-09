@@ -423,10 +423,7 @@ public class Inventory {
                 System.out.println("Starting with an empty inventory.");
             } else {
                 System.out.println("Loaded " + count + " products.");
-                // test on a separate copy so the menu still starts with the original data
-                Inventory testCopy = new Inventory();
-                testCopy.loadFromFile(dataFile);
-                runWalkthrough(testCopy);
+                runWalkthrough(inv);
                 readLine("Press Enter to go to the menu...");
             }
         } else {
@@ -584,14 +581,7 @@ public class Inventory {
             System.out.println("Removed. Total products: " + inv.size());
         }
 
-        // pick a file name that isnt taken so we never overwrite someone's file
         String testFile = "walkthrough_test.txt";
-        int n = 2;
-        while (new File(testFile).exists()) {
-            testFile = "walkthrough_test" + n + ".txt";
-            n++;
-        }
-
         heading("10. Save to " + testFile + " and load it back");
         if (inv.saveToFile(testFile)) {
             Inventory check = new Inventory();
@@ -603,7 +593,6 @@ public class Inventory {
 
         System.out.println();
         System.out.println("===== Done Testing =====");
-        System.out.println("(that was on a copy, the menu still has the original data)");
     }
 
     
