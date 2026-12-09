@@ -175,12 +175,8 @@ public class Inventory {
 
      //Sell/Restock/Admin contribution: Andy Vo; Student ID:1181975
      //Date: December 4, 2026
-     //This part of the program: sell lowers the stock of a product by the amount given, 
-     //and restock raises it. It will reject a bad ID or an amount that is 0 or less, and sell also rejects
-     // an amount larger than the stock. A product that sells out stays in the
-     //inventory with a quantity of 0. The stock list only has products with
-     //a quantity above 0, and changing a category needs the admin password and
-     //a valid ID. If anything is wrong it prints the problem and nothing changes.
+     //sell and restock change the quantity, you cant sell more than whats there.
+     //changeCategory needs the admin password.
 
 
     //This will be false if bad id, bad amount or not enough stock
