@@ -26,7 +26,7 @@ public class Inventory {
 
     // map from id to product so looking up an id is fast
     // linked so it keeps the same order as the file
-    private final LinkedHashMap<String, Product> products;
+    private LinkedHashMap<String, Product> products;
 
     private String adminPassword = "admin76";
 
@@ -89,7 +89,11 @@ public class Inventory {
         if (id == null) {
             return false;
         }
-        return products.remove(id) != null;
+        if (!products.containsKey(id)) {
+            return false;
+        }
+        products.remove(id);
+        return true;
     }
 
     /**
