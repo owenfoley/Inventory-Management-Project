@@ -48,10 +48,6 @@ public class Inventory {
         if (!validField(p.getId(), "Product ID")) {
             return false;
         }
-        if (!p.getId().equals(p.getId().trim())) {
-            System.out.println("Remove spaces before or after the ID.");
-            return false;
-        }
         if (!validField(p.getName(), "Product name")) {
             return false;
         }
@@ -82,10 +78,8 @@ public class Inventory {
             System.out.println(fieldName + " cannot be blank.");
             return false;
         }
-        if (value.contains("|") || value.contains("\n")
-                || value.contains("\r")) {
-            System.out.println(fieldName
-                    + " cannot contain | or a line break.");
+        if (value.contains("|") || value.contains("\n")) {
+            System.out.println(fieldName + " cannot contain | or a line break.");
             return false;
         }
         return true;
