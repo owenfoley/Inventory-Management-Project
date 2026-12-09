@@ -318,7 +318,7 @@ public class Inventory {
         int line_number = 0;
 
         try {
-            Scanner input = new Scanner(inventory_file, "UTF-8");
+            Scanner input = new Scanner(inventory_file);
 
             while (input.hasNextLine()) {
                 String line = input.nextLine();
@@ -369,7 +369,7 @@ public class Inventory {
     // Big O: O(n) depending on how many n lines are being written
     public boolean saveToFile(String fileName) {
         try {
-            PrintWriter inventory_file = new PrintWriter(fileName, "UTF-8");
+            PrintWriter inventory_file = new PrintWriter(fileName);
 
             for (Product product : products.values()) {
                 inventory_file.println(product.getId() + "|" + product.getName() + "|" + product.getCategory() + "|"
