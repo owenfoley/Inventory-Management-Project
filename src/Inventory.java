@@ -16,17 +16,16 @@ import java.util.LinkedHashMap;
 /*
  * Add/remove contribution: Aahan Sharma, student ID 1050330
  * Date: December 3, 2026
- * Stores products by unique, case sensitive IDs. when adding a product
- * it checks its details and rejects duplicate IDs. Removing uses the ID,
- * and size reports how many different products are stored, including
- * products with no stock. Wrong additions print a specific reason
- * and return false without changing the inventory.
+ * Stores products by their IDs (case sensitive). when adding a product
+ * it checks the details and won't take a duplicate ID. Removing uses the ID,
+ * and size is how many different products there are, even ones with 0 stock.
+ * if something is wrong it says why and returns false.
  */
 
 public class Inventory {
 
-    // ids give us a quick lookup, and insertion order keeps the output predictable
-    // teammates can use products.get(id) and products.values()
+    // map from id to product so looking up an id is fast
+    // linked so it keeps the same order as the file
     private final LinkedHashMap<String, Product> products;
 
     private String adminPassword = "admin76";
@@ -38,8 +37,7 @@ public class Inventory {
     }
 
     // This returns false if details are invalid or the id already exists
-    // big o: expected O(1) in product count
-    // checking the text takes O(c), where c is its total character count
+    // big o: O(1)
     public boolean addProduct(Product p) {
         if (p == null) {
             System.out.println("Cannot add a null product.");
@@ -72,7 +70,7 @@ public class Inventory {
     }
 
     // This keeps text compatible with the one product per line file format
-    // big o: O(c), where c is the field's character count
+    // big o: O(length of the text) since contains looks at every character
     private boolean validField(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
             System.out.println(fieldName + " cannot be blank.");
@@ -85,9 +83,8 @@ public class Inventory {
         return true;
     }
 
-    // false if id is null or not found; match the exact id used when added
-    // big o: expected O(1) in product count; hashing an id takes O(k)
-    // k is the number of characters in the id
+    // false if id is null or not found
+    // big o: O(1)
     public boolean removeProduct(String id) {
         if (id == null) {
             return false;
