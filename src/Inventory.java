@@ -58,8 +58,8 @@ public class Inventory {
         if (!validField(p.getCategory(), "Category")) {
             return false;
         }
-        if (!Double.isFinite(p.getPrice()) || p.getPrice() < 0) {
-            System.out.println("Price must be a finite number, 0 or more.");
+        if (p.getPrice() < 0) {
+            System.out.println("Price cannot be negative.");
             return false;
         }
         if (p.getQuantity() < 0) {
@@ -313,6 +313,9 @@ public class Inventory {
         return true;
     }
 
+
+
+    
     /**
      * Anirudh Muralidharan, Student ID: 1180296
      * Date: December 6, 2026
@@ -386,13 +389,7 @@ public class Inventory {
                         + String.format("%.2f", product.getPrice()) + "|"
                         + product.getQuantity());
             }
-
-            // PrintWriter doesnt throw errors while writing, so ask it if anything went wrong
-            if (inventory_file.checkError()) {
-                System.out.println("Something went wrong while writing " + fileName + ".");
-                inventory_file.close();
-                return false;
-            }
+        
 
             inventory_file.close();
             return true;
@@ -405,6 +402,7 @@ public class Inventory {
 
 
 
+    
 
     
     // ---- driver (menu + testing) ----
@@ -542,6 +540,9 @@ public class Inventory {
         System.out.println("Goodbye!");
     }
 
+
+
+    
     // goes through every Inventory method once with the real data
     // so you can see everything working before using the menu
     public static void runWalkthrough(Inventory inv) {
@@ -624,6 +625,9 @@ public class Inventory {
         System.out.println("-- " + text);
     }
 
+
+
+    
     
     // only show first 10 so it doesnt print all 200
     public static void printList(ArrayList<Product> list) {
@@ -639,19 +643,19 @@ public class Inventory {
         }
     }
 
+
+
     
 
     public static String readLine(String prompt) {
         System.out.print(prompt);
-        // if there's no more input (like ctrl+d) just quit instead of crashing
-        if (!scan.hasNextLine()) {
-            System.out.println();
-            System.out.println("No more input, quitting.");
-            System.exit(0);
-        }
         return scan.nextLine().trim();
     }
 
+
+
+
+    
 
     
     // keep asking till they type a whole number
@@ -666,6 +670,8 @@ public class Inventory {
     }
 
 
+
+    
     
     public static double readDouble(String prompt) {
         while (true) {
