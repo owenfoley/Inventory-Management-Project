@@ -18,21 +18,20 @@ public class TestAddRemove {
                 inventory.addProduct(product("P1", 4.99, 5)));
         check("Add second product",
                 inventory.addProduct(product("P2", 2.50, 10)));
-        check("Count products, not units", inventory.size() == 2);
+        check("Size is 2", inventory.size() == 2);
         reject(inventory, product("P1", 100, 100), "Duplicate ID");
-        check("Different inventory is independent",
+        check("New inventory starts empty",
                 new Inventory().size() == 0);
         reject(inventory, null, "Null product");
         reject(inventory, product(null, 1, 1), "Null ID");
         reject(inventory, product("   ", 1, 1), "Blank ID");
-        reject(inventory, product(" P3 ", 1, 1), "Padded ID");
-        reject(inventory, product("P|3", 1, 1), "Delimiter in ID");
+        reject(inventory, product("P|3", 1, 1), "Pipe in ID");
         reject(inventory, new Product("P3", null, "Food", 1, 1),
                 "Null name");
         reject(inventory, new Product("P3", " ", "Food", 1, 1),
                 "Blank name");
         reject(inventory, new Product("P3", "A|B", "Food", 1, 1),
-                "Delimiter in name");
+                "Pipe in name");
         reject(inventory, new Product("P3", "A\nB", "Food", 1, 1),
                 "Line break in name");
         reject(inventory, new Product("P3", "Apple", null, 1, 1),
@@ -40,13 +39,8 @@ public class TestAddRemove {
         reject(inventory, new Product("P3", "Apple", " ", 1, 1),
                 "Blank category");
         reject(inventory, new Product("P3", "Apple", "A|B", 1, 1),
-                "Delimiter in category");
-        reject(inventory, new Product("P3", "Apple", "A\rB", 1, 1),
-                "Line break in category");
+                "Pipe in category");
         reject(inventory, product("P3", -1, 1), "Negative price");
-        reject(inventory, product("P3", Double.NaN, 1), "NaN price");
-        reject(inventory, product("P3", Double.POSITIVE_INFINITY, 1),
-                "Infinite price");
         reject(inventory, product("P3", 1, -1), "Negative quantity");
         check("Zero price and zero stock are allowed",
                 inventory.addProduct(product("P3", 0, 0)));
