@@ -180,13 +180,11 @@ public class Inventory {
      // an amount larger than the stock. A product that sells out stays in the
      //inventory with a quantity of 0. The stock list only has products with
      //a quantity above 0, and changing a category needs the admin password and
-     //a valid ID. Wrong attempts print a specific reason and return false
-     //without changing the inventory.
+     //a valid ID. If anything is wrong it prints the problem and nothing changes.
 
 
     //This will be false if bad id, bad amount or not enough stock
-    //Big O is to be expected to be O(1) in Product count and Hashing an ID takes O(k)
-    //where k is the number of characters in the ID. 
+    //Big O: O(1) since it's one lookup in the map
     public boolean sellProduct(String id, int amount) {
         if (id == null) {
             System.out.println("Cannot sell without an ID.");
@@ -218,8 +216,7 @@ public class Inventory {
 
 
     //This will be false if the ID or the amount is bad. 
-    //Big O is expected to be O(1) in product count; hashing an ID takes O(k)
-    //where k is the number of characters in the ID.
+    //Big O: O(1), same as sell
     public boolean restockProduct(String id, int amount) {
         
         if (id == null) {
@@ -274,8 +271,7 @@ public class Inventory {
 
     //This is for admin use only. This is for correcting the typos in the data file. 
     //This will be false if the password or bad ID
-    //Big O: expected O(1) in product count; hashing an id takes O(k)
-    //Checking the new category takes O(c), and c represents the character count.    
+    //Big O: O(1), one lookup plus checking the new category
     public boolean changeCategory(String password, String id, String newCategory) {
         if (!adminPassword.equals(password)) {
             System.out.println("Incorrect Admin password.");
