@@ -2,9 +2,7 @@
  * Name: Aahan Sharma
  * Student ID: 1050330
  * Date: December 3, 2026
- * Tests adding and removing products using fixed sample data, with no
- * keyboard input. Checks valid products, duplicates, invalid fields,
- * removal, and counts. Prints each result and stops on a failed check.
+ * tests for add and remove, stops at the first one that fails
  */
 public class TestAddRemove {
     private static int passed = 0;
