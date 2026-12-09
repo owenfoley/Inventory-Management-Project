@@ -388,7 +388,7 @@ public class Inventory {
     
 
     
-    // ---- driver (menu + testing) ----
+    // driver (menu + testing)
     // this used to be in Main.java but we can only turn in Product.java and Inventory.java
 
     static Scanner scan = new Scanner(System.in);
