@@ -69,7 +69,7 @@ public class Inventory {
         return true;
     }
 
-    // This keeps text compatible with the one product per line file format
+    // makes sure text isnt blank and doesnt have | or a new line
     // big o: O(length of the text) since contains looks at every character
     private boolean validField(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
@@ -259,7 +259,7 @@ public class Inventory {
         return inStock;
     }
 
-    // count different products, not the sum of their stock quantities
+    // how many products are in the map
     // big o: O(1)
     public int size() {
         return products.size();
